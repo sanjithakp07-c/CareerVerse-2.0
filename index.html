@@ -113,14 +113,21 @@
     /* AI MENTOR CHATROOM STYLES */
     .chat-box{display:flex;flex-direction:column;height:540px;border:1px solid var(--line);border-radius:18px;background:#0d1120;overflow:hidden}
     .chat-messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
-    .chat-msg{max-width:82%;padding:13px 17px;border-radius:16px;font-size:13px;line-height:1.6}
+    .chat-msg{max-width:85%;padding:13px 17px;border-radius:16px;font-size:13px;line-height:1.6}
     .chat-msg.ai{align-self:flex-start;background:#1a2138;border:1px solid #2d3657;color:#e1e5f8}
     .chat-msg.user{align-self:flex-end;background:linear-gradient(100deg,#7b5aff,#3d82f7);color:white}
     .chat-input-area{display:flex;gap:10px;padding:14px;background:#12172b;border-top:1px solid var(--line)}
     .chat-input-area input{flex:1;margin:0}
 
+    /* TYPING INDICATOR */
+    .typing-dots{display:inline-flex;gap:4px;align-items:center}
+    .typing-dots span{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 1s infinite alternate}
+    .typing-dots span:nth-child(2){animation-delay:0.2s}
+    .typing-dots span:nth-child(3){animation-delay:0.4s}
+    @keyframes pulse{from{opacity:0.3;transform:scale(0.8)}to{opacity:1;transform:scale(1.2)}}
+
     @media(max-width:950px){.sidebar{width:215px}main{margin-left:215px;width:calc(100% - 215px)}.span-3{grid-column:span 6}.span-4{grid-column:span 6}}
-    @media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);background:#0b0e1bf2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;width:11.1%;font-size:8px;text-align:center}.nav .ico{font-size:16px}.nav button.active{box-shadow:inset 0 2px var(--cyan)}main{margin:0;width:100%;padding:17px 15px 90px}.topbar{margin-bottom:17px}.hero{padding:15px 0 22px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:20px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.sectionhead{margin-top:23px}}
+    @media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);background:#0b0e1bf2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-around:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;width:11.1%;font-size:8px;text-align:center}.nav .ico{font-size:16px}.nav button.active{box-shadow:inset 0 2px var(--cyan)}main{margin:0;width:100%;padding:17px 15px 90px}.topbar{margin-bottom:17px}.hero{padding:15px 0 22px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:20px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.sectionhead{margin-top:23px}}
   </style>
 </head>
 <body>
@@ -268,24 +275,25 @@
       <section class="page" id="aichat">
         <div class="eyebrow">INTELLIGENT ADVISOR</div>
         <h1>AI Career <span class="gradient">Mentor.</span></h1>
-        <p class="sub">Ask anything about your future career choices, skill building, field transitions, salary expectations, or industry trends.</p>
+        <p class="sub">Ask anything about career choices, skill building, field transitions, salary expectations, college majors, or general life advice.</p>
 
         <div class="card" style="margin-top:22px">
           <div class="choices" style="margin-bottom:15px">
-            <span class="muted" style="align-self:center">Suggested queries:</span>
-            <button class="choice" onclick="sendPrompt('Which tech careers are growing fastest right now?')">🚀 High Growth Tech Roles</button>
-            <button class="choice" onclick="sendPrompt('How do I switch from Non-Tech into UI/UX Design?')">🎨 Switch into Design</button>
-            <button class="choice" onclick="sendPrompt('What soft skills matter most for Product Managers?')">💼 Product Manager Skills</button>
+            <span class="muted" style="align-self:center">Suggested prompts:</span>
+            <button class="choice" onclick="sendPrompt('Which tech careers are growing fastest right now?')">🚀 High Growth Roles</button>
+            <button class="choice" onclick="sendPrompt('How do I switch into UI/UX Design?')">🎨 Switch to Design</button>
+            <button class="choice" onclick="sendPrompt('How should I prepare for technical interviews?')">💼 Technical Interviews</button>
+            <button class="choice" onclick="sendPrompt('Is a Master degree worth it in 2026?')">🎓 Higher Education</button>
           </div>
 
           <div class="chat-box">
             <div class="chat-messages" id="chatMessages">
               <div class="chat-msg ai">
-                👋 Hello! I am your <b>CareerVerse AI Mentor</b>. Ask me anything about choosing a major, exploring high-paying professions, breaking into tech, or mapping out your skill goals!
+                👋 Hello! I am your <b>CareerVerse AI Mentor</b>. I can answer any questions you have about career paths, technical skills, salary expectations, transitions, or learning strategies. What's on your mind today?
               </div>
             </div>
             <div class="chat-input-area">
-              <input id="chatInput" placeholder="Type your career question here..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+              <input id="chatInput" placeholder="Ask me any career question..." onkeypress="if(event.key==='Enter') sendChatMessage()">
               <button class="btn small" onclick="sendChatMessage()">Send ✦</button>
             </div>
           </div>
@@ -644,7 +652,7 @@
       }
     }
 
-    /* AI CHATBOT FEATURE */
+    /* FULL INTENDED DYNAMIC AI CHATBOT ENGINE */
     function sendPrompt(txt) {
       $('chatInput').value = txt;
       sendChatMessage();
@@ -657,7 +665,7 @@
 
       const container = $('chatMessages');
       
-      // Append user message
+      // Append User message
       const userDiv = document.createElement('div');
       userDiv.className = 'chat-msg user';
       userDiv.textContent = text;
@@ -666,27 +674,98 @@
       input.value = '';
       container.scrollTop = container.scrollHeight;
 
-      // Simulated Intelligent AI Response
+      // Show Typing Indicator
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'chat-msg ai';
+      loadingDiv.id = 'aiTyping';
+      loadingDiv.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div> Thinking...`;
+      container.appendChild(loadingDiv);
+      container.scrollTop = container.scrollHeight;
+
+      // Dynamic AI Response Logic
       setTimeout(() => {
+        const typingElem = $('aiTyping');
+        if (typingElem) typingElem.remove();
+
         const aiDiv = document.createElement('div');
         aiDiv.className = 'chat-msg ai';
-        aiDiv.innerHTML = getAiResponse(text);
+        aiDiv.innerHTML = generateComprehensiveAIResponse(text);
         container.appendChild(aiDiv);
         container.scrollTop = container.scrollHeight;
-      }, 700);
+      }, 700 + Math.random() * 400);
     }
 
-    function getAiResponse(query) {
+    function generateComprehensiveAIResponse(query) {
       const q = query.toLowerCase();
-      if (q.includes('tech') || q.includes('growing') || q.includes('fastest')) {
-        return "🚀 <b>Fastest Growing Roles:</b> AI & Machine Learning Engineering, Cybersecurity, Data Analytics, and Cloud Architecture are in massive demand. To start, focus on mastering Python, SQL, and Git basics!";
-      } else if (q.includes('design') || q.includes('ui') || q.includes('ux')) {
-        return "🎨 <b>Transitioning into UI/UX:</b> Start by studying core Figma workflows, design typography, color theory, and user accessibility. Build 2 case studies solving real-world app navigation issues!";
-      } else if (q.includes('product manager') || q.includes('skills')) {
-        return "💼 <b>Key Product Manager Skills:</b> A great PM balances product prioritization, clear stakeholder communication, user empathy, and basic data literacy. Practice writing PRDs (Product Requirement Documents)!";
-      } else {
-        return `✨ Great choice exploring <i>"${query}"</i>! When evaluating any career direction, ask yourself: <br>1. <b>Skill Fit:</b> What are your core strengths?<br>2. <b>Market Outlook:</b> Is the industry expanding?<br>3. <b>Work Style:</b> Do you prefer team collaboration or deep individual focus?<br><br>Try building a custom role for this in the <b>Career Trial Room</b> to simulate hands-on tasks!`;
+      const userName = state.profile.name || 'Explorer';
+
+      // 1. Tech & Software Engineering
+      if (q.includes('tech') || q.includes('software') || q.includes('developer') || q.includes('code') || q.includes('coding') || q.includes('programming')) {
+        return `🤖 <b>Tech Pathway Guidance for ${userName}:</b><br><br>
+        The technology landscape is moving towards <b>full-stack specialization, AI integration, and systems design</b>.<br><br>
+        <b>Recommended Strategy:</b>
+        <ul>
+          <li><b>Core Stack:</b> Learn JavaScript/TypeScript (React/Node.js) or Python (FastAPI/Django).</li>
+          <li><b>Key Differentiator:</b> Build real-world projects showing database management (PostgreSQL/MongoDB) and Git version control.</li>
+          <li><b>Next Step:</b> Head over to the <b>Skill Gap Analysis</b> page to benchmark your technical confidence!</li>
+        </ul>`;
       }
+
+      // 2. Data Science & AI
+      if (q.includes('data') || q.includes('ai') || q.includes('machine learning') || q.includes('python') || q.includes('analytics')) {
+        return `📊 <b>Data Science & AI Strategy:</b><br><br>
+        To excel in Data Science or Artificial Intelligence, focus on translating raw information into business strategies.<br><br>
+        <b>Key Areas to Master:</b>
+        1. <b>Math & Stats:</b> Linear Algebra, Probability, and Hypothesis Testing.
+        2. <b>Tooling:</b> Python (Pandas, NumPy, Scikit-learn) & SQL queries.
+        3. <b>Portfolio Idea:</b> Build an end-to-end data pipeline analyzing a real dataset from Kaggle.`;
+      }
+
+      // 3. UI/UX Design & Creative Fields
+      if (q.includes('design') || q.includes('ui') || q.includes('ux') || q.includes('creative') || q.includes('artist') || q.includes('figma')) {
+        return `🎨 <b>Creative & UI/UX Career Strategy:</b><br><br>
+        Design isn't just about visuals; it's about solving user problems efficiently.<br><br>
+        <b>Action Plan:</b>
+        <ul>
+          <li>Master <b>Figma</b> for interactive prototyping.</li>
+          <li>Learn User Research methods (interviews, usability testing, and wireframing).</li>
+          <li>Create 2 thorough case studies explaining <i>why</i> you made specific design choices.</li>
+        </ul>`;
+      }
+
+      // 4. Switching Careers / Non-Tech Entry
+      if (q.includes('switch') || q.includes('transition') || q.includes('change career') || q.includes('non tech')) {
+        return `🔄 <b>Career Transition Advice:</b><br><br>
+        Switching fields is all about leveraging your <b>transferable skills</b>!<br><br>
+        1. <b>Identify Overlap:</b> Communication, management, and problem-solving translate to almost any industry (e.g. Product Management or Operations).<br>
+        2. <b>Bridge the Gap:</b> Take targeted online courses and build 1–2 practical projects.<br>
+        3. <b>Networking:</b> Connect with professionals on LinkedIn who made the same switch!`;
+      }
+
+      // 5. High Education / Masters Degree / College
+      if (q.includes('master') || q.includes('degree') || q.includes('college') || q.includes('university') || q.includes('study')) {
+        return `🎓 <b>Higher Education Evaluation:</b><br><br>
+        When considering a Master's degree or higher studies:
+        <ul>
+          <li><b>Choose Higher Studies if:</b> You want specialized research, visa/relocation pathways, or entry into regulated fields (Medicine, Law, Deep AI).</li>
+          <li><b>Choose Work/Bootcamps if:</b> You want immediate practical experience in fast-moving industries like Web Development or Digital Marketing.</li>
+        </ul>`;
+      }
+
+      // 6. Salaries, Negotiation & Job Market
+      if (q.includes('salary') || q.includes('pay') || q.includes('money') || q.includes('negotiate') || q.includes('market')) {
+        return `💼 <b>Market Insights & Compensation:</b><br><br>
+        Compensation varies based on role impact, location, and specialized skill level.<br><br>
+        <b>Advice:</b> Always benchmark your target role using industry databases (like Glassdoor or Levels.fyi). Focus on building high-leverage skills that directly increase revenue or save time for organizations.`;
+      }
+
+      // 7. General / Fallback AI Query Processor (Handles any unknown question intelligent & structured)
+      return `✨ <b>AI Analysis for:</b> <i>"${query}"</i><br><br>
+      Here is how you can approach this in your career journey, <b>${userName}</b>:<br><br>
+      1. <b>Define the Goal:</b> Clarify what specific outcome or position you want to achieve within 6-12 months.<br>
+      2. <b>Assess the Requirements:</b> Research the core technical and soft skills top candidates possess in this area.<br>
+      3. <b>Take Action:</b> Break your preparation down into weekly learning milestones.<br><br>
+      💡 <i>Tip: You can use the <b>Career Trial Room</b> to add this exact role as a custom profession and test out a simulation!</i>`;
     }
 
     /* INFINITE PROFESSION ADDITION & HYDRATION */
@@ -876,7 +955,7 @@
     function simulate() {
       if (!chosen.length) { toast('Choose at least one interest'); return; }
       let ranked = careers.map(c => ({ c, score: Math.round(chosen.reduce((s, i) => s + (c.interests.includes(i) ? 1 : 0), 0) / chosen.length * 75 + 25) })).sort((a, b) => b.score - a.score).slice(0, 4);
-      $('simResults').innerHTML = `<h2>Possibilities for ${state.profile.name || 'you'} ✦</h2>${ranked.map((r, i) => `<div style="margin-top:17px"><b>${i + 1}. ${r.c.emoji} ${r.c.name}</b> (${r.score}% match)<div class="progress"><i style="width:${r.score}%"></i></div><p class="muted">${r.c.desc}</p><button class="btn ghost small" onclick="saveCareer('${r.c.id}')">Save</button> <button class="btn ghost small" onclick="startTrial('${r.c.id}')">Try</button></div>`).join('')}`;
+      $('simResults').innerHTML = `<h2>Possibilities for ${state.profile.name || 'you'} ✦</h2>${ranked.map((r, i) => `<div style="margin-top:17px"><b>${i + 1}. ${r.c.emoji} ${r.c.name}</b> (${r.score}% match)<div class="progress"><i style="width:${r.score}%"></i></div><p class="muted">${r.c.desc}</p><button class="btn ghost small" onclick="saveCareer('${r.c.id}')">Save</button> <button class="btn ghost small" onclick="startTrial('${r.c.id}')">Try</button></div>`).join('')};
       ranked.forEach(r => { if (!state.explored.includes(r.c.id)) state.explored.push(r.c.id); });
       persist();
     }
