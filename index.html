@@ -9,7 +9,7 @@
     :root{--bg:#090b16;--panel:#111528;--panel2:#171c33;--line:#282e49;--text:#f4f5ff;--muted:#9ba3c2;--purple:#9b7bff;--cyan:#54e2e0;--pink:#ff7fc5;--green:#6ce3ad;--yellow:#ffd477;--danger:#ff5c5c}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29204e 0,transparent 35%),radial-gradient(ellipse at -10% 40%,#122b42 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-    button,input,select{font:inherit}
+    button,input,select,textarea{font:inherit}
     button{cursor:pointer}
     .shell{display:flex;min-height:100vh}
     .sidebar{width:250px;padding:25px 16px;border-right:1px solid var(--line);background:#0b0e1beF;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
@@ -17,7 +17,7 @@
     .brand span{color:var(--cyan)}
     .brand small{display:block;font:11px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:4px}
     .navlabel{font-size:10px;color:#727b9e;letter-spacing:1.8px;padding:12px}
-    .nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;color:#aeb5d0;background:transparent;padding:12px;border-radius:12px;margin:3px 0;font-size:13px}
+    .nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;color:#aeb5d0;background:transparent;padding:12px;border-radius:12px;margin:3px 0;font-size:13px;transition:background 0.15s ease}
     .nav button:hover,.nav button.active{background:linear-gradient(100deg,#29224c,#172c43);color:white}
     .nav button.active{box-shadow:inset 3px 0 var(--cyan)}
     .nav .ico{width:22px;text-align:center;font-size:17px}
@@ -28,9 +28,9 @@
     .crumb{font-size:12px;color:var(--muted)}
     .profile-pill{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:#12182b;padding:6px 12px 6px 6px;border-radius:30px;border:1px solid var(--line)}
     .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#090b16;font-weight:800}
-    .page{display:none;animation:fade .3s ease}
+    .page{display:none;animation:fade .2s ease}
     .page.active{display:block}
-    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
     h1,h2,h3,h4{font-family:'Space Grotesk';margin:0}
     h1{font-size:clamp(30px,4vw,47px);letter-spacing:-1.8px;line-height:1.1}
     h2{font-size:25px;letter-spacing:-.7px}
@@ -53,7 +53,7 @@
     .stat{font:700 27px 'Space Grotesk';margin:13px 0 4px}
     .muted{color:var(--muted);font-size:12px;line-height:1.6}
     .tag{display:inline-flex;padding:5px 9px;border-radius:20px;background:#272343;color:#c7baff;font-size:10px;margin:3px 3px 3px 0}
-    .btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#9274ff,#5b9ff5);color:white;font-weight:700;font-size:12px;box-shadow:0 6px 20px #8065ff24}
+    .btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#9274ff,#5b9ff5);color:white;font-weight:700;font-size:12px;box-shadow:0 6px 20px #8065ff24;transition:transform 0.1s ease}
     .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
     .btn.secondary{background:#202742;color:#dce1ff;border:1px solid #343c5c;box-shadow:none}
     .btn.danger{background:#3d1a24;color:var(--danger);border:1px solid #732a36;box-shadow:none}
@@ -74,10 +74,17 @@
     .progress i{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
     .field{margin:13px 0}
     .field label{display:block;font-size:12px;color:#c6cce2;margin-bottom:7px}
-    .field input,.field select{width:100%;background:#0d1222;border:1px solid #303754;border-radius:10px;color:white;padding:11px 12px;outline:none}
-    .field input:focus,.field select:focus{border-color:var(--cyan)}
+    .field input,.field select,.field textarea{width:100%;background:#0d1222;border:1px solid #303754;border-radius:10px;color:white;padding:11px 12px;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+    
+    /* EYE ICON WRAPPER FOR PASSWORDS */
+    .password-wrapper{position:relative;display:flex;align-items:center}
+    .password-wrapper input{padding-right:42px}
+    .toggle-pass-btn{position:absolute;right:8px;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:6px;border-radius:6px}
+    .toggle-pass-btn:hover{color:white;background:#1d253f}
+
     .choices{display:flex;flex-wrap:wrap;gap:8px}
-    .choice{border:1px solid #343b5c;background:#11172a;color:#bfc7e2;padding:9px 12px;border-radius:10px;font-size:12px}
+    .choice{border:1px solid #343b5c;background:#11172a;color:#bfc7e2;padding:9px 12px;border-radius:10px;font-size:12px;cursor:pointer}
     .choice.selected{border-color:var(--cyan);background:#16333a;color:#8ff4ed}
     .result{border:1px solid #454078;background:linear-gradient(120deg,#211d43,#142c3b);border-radius:15px;padding:17px;margin-top:15px}
     .result h3{margin-bottom:7px}
@@ -94,17 +101,26 @@
     .notice{font-size:11px;color:#8f98b8;line-height:1.6;padding:12px;border-radius:12px;background:#12192a;border:1px solid var(--line);margin-top:14px}
     .empty{text-align:center;padding:35px 15px;color:var(--muted)}
     .empty div{font-size:35px;margin-bottom:12px}
-    .toast{position:fixed;bottom:22px;right:22px;background:#1b2940;border:1px solid #4b6b80;padding:13px 17px;border-radius:12px;color:white;font-size:12px;z-index:20;display:none}
+    .toast{position:fixed;bottom:22px;right:22px;background:#1b2940;border:1px solid #4b6b80;padding:13px 17px;border-radius:12px;color:white;font-size:12px;z-index:9999;display:none}
 
-    /* AUTH OVERLAY */
-    .auth-modal{position:fixed;inset:0;background:#060812ed;backdrop-filter:blur(10px);z-index:100;display:grid;place-items:center;padding:20px}
-    .auth-box{background:#12172b;border:1px solid #303756;border-radius:24px;padding:32px;width:100%;max-width:440px;box-shadow:0 20px 60px #00000080}
+    /* AUTH MODAL - FULLY RESPONSIVE FOR LAPTOP, PC & MOBILE */
+    .auth-modal{position:fixed;inset:0;background:rgba(6,8,18,0.88);backdrop-filter:blur(12px);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+    .auth-box{background:#12172b;border:1px solid #303756;border-radius:24px;padding:32px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,0.7);margin:auto}
     .auth-tabs{display:flex;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:10px}
-    .auth-tab{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px}
+    .auth-tab{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px;transition:all 0.15s ease}
     .auth-tab.active{color:white;background:#1e2642}
 
+    /* AI MENTOR CHATROOM STYLES */
+    .chat-box{display:flex;flex-direction:column;height:540px;border:1px solid var(--line);border-radius:18px;background:#0d1120;overflow:hidden}
+    .chat-messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+    .chat-msg{max-width:82%;padding:13px 17px;border-radius:16px;font-size:13px;line-height:1.6}
+    .chat-msg.ai{align-self:flex-start;background:#1a2138;border:1px solid #2d3657;color:#e1e5f8}
+    .chat-msg.user{align-self:flex-end;background:linear-gradient(100deg,#7b5aff,#3d82f7);color:white}
+    .chat-input-area{display:flex;gap:10px;padding:14px;background:#12172b;border-top:1px solid var(--line)}
+    .chat-input-area input{flex:1;margin:0}
+
     @media(max-width:950px){.sidebar{width:215px}main{margin-left:215px;width:calc(100% - 215px)}.span-3{grid-column:span 6}.span-4{grid-column:span 6}}
-    @media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);background:#0b0e1bf2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-around:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;width:14.2%;font-size:9px;text-align:center}.nav .ico{font-size:17px}.nav button.active{box-shadow:inset 0 2px var(--cyan)}main{margin:0;width:100%;padding:17px 15px 90px}.topbar{margin-bottom:17px}.hero{padding:15px 0 22px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:20px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.sectionhead{margin-top:23px}}
+    @media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);background:#0b0e1bf2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;width:11.1%;font-size:8px;text-align:center}.nav .ico{font-size:16px}.nav button.active{box-shadow:inset 0 2px var(--cyan)}main{margin:0;width:100%;padding:17px 15px 90px}.topbar{margin-bottom:17px}.hero{padding:15px 0 22px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:20px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.sectionhead{margin-top:23px}}
   </style>
 </head>
 <body>
@@ -118,21 +134,38 @@
         <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Create Profile</button>
       </div>
 
+      <!-- SIGN IN FORM -->
       <div id="formLogin">
         <h3>Welcome back!</h3>
         <p class="muted" style="margin-bottom:15px">Sign in to access your personal career dashboard.</p>
-        <div class="field"><label>Username or Email</label><input id="loginUser" placeholder="e.g., alex_dev"></div>
-        <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+        <div class="field">
+          <label>Username or Email</label>
+          <input id="loginUser" placeholder="e.g., alex_dev">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input id="loginPass" type="password" placeholder="••••••••">
+            <button class="toggle-pass-btn" type="button" onclick="togglePassVisibility('loginPass', this)">👁️</button>
+          </div>
+        </div>
         <button class="btn" style="width:100%;margin-top:10px" onclick="login()">Sign In ↗</button>
       </div>
 
+      <!-- CREATE PROFILE FORM -->
       <div id="formRegister" style="display:none">
         <h3>Build your explorer profile</h3>
         <p class="muted" style="margin-bottom:15px">Create a free profile to track saved roles, trials & roadmaps.</p>
         <div class="field"><label>Full Name</label><input id="regName" placeholder="e.g., Alex Johnson"></div>
         <div class="field"><label>Username</label><input id="regUser" placeholder="e.g., alex_dev"></div>
         <div class="field"><label>Current Level</label><select id="regLevel"><option>High School</option><option>Undergraduate</option><option>Graduate</option><option>Working Professional</option></select></div>
-        <div class="field"><label>Password</label><input id="regPass" type="password" placeholder="••••••••"></div>
+        <div class="field">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input id="regPass" type="password" placeholder="••••••••">
+            <button class="toggle-pass-btn" type="button" onclick="togglePassVisibility('regPass', this)">👁️</button>
+          </div>
+        </div>
         <button class="btn" style="width:100%;margin-top:10px" onclick="register()">Create Profile & Start ✦</button>
       </div>
     </div>
@@ -145,6 +178,7 @@
       <nav class="nav">
         <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
         <button data-page="dashboard"><span class="ico">📊</span>My Dashboard</button>
+        <button data-page="aichat"><span class="ico">🤖</span>AI Mentor</button>
         <button data-page="trial"><span class="ico">◈</span>Trial Room</button>
         <button data-page="simulator"><span class="ico">✧</span>Simulator</button>
         <button data-page="pathways"><span class="ico">⌘</span>Pathways</button>
@@ -174,7 +208,7 @@
             <p class="sub">Explore professions, test your potential and turn your curiosity into a career plan — one discovery at a time.</p>
             <div class="actions">
               <button class="btn" onclick="go('trial')">Enter Career Trial Room ↗</button>
-              <button class="btn secondary" onclick="go('simulator')">Explore my future</button>
+              <button class="btn secondary" onclick="go('aichat')">Talk to AI Mentor 💬</button>
             </div>
           </div>
           <div class="hero-art">🚀</div>
@@ -188,11 +222,11 @@
         <div class="sectionhead"><div><h2>Choose your next discovery</h2><p>Tools to help you make informed decisions.</p></div></div>
         <div class="grid">
           <div class="card span-4 feature"><div class="featureicon">📊</div><div><h3>My Dashboard</h3><p>View profile summary, active goals, and managed professions.</p><button class="btn ghost small" onclick="go('dashboard')">Open Dashboard →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">🤖</div><div><h3>AI Career Mentor</h3><p>Chat live with an AI guidance advisor about your path & choices.</p><button class="btn ghost small" onclick="go('aichat')">Chat with AI →</button></div></div>
           <div class="card span-4 feature"><div class="featureicon">🎮</div><div><h3>Career Trial Room</h3><p>Step into realistic work scenarios and test your decisions.</p><button class="btn ghost small" onclick="go('trial')">Try a career →</button></div></div>
           <div class="card span-4 feature"><div class="featureicon">🔮</div><div><h3>Career Simulator</h3><p>Explore different futures based on your interests and choices.</p><button class="btn ghost small" onclick="go('simulator')">Simulate →</button></div></div>
           <div class="card span-4 feature"><div class="featureicon">🌌</div><div><h3>Future Pathways</h3><p>Discover multiple routes to your dream profession.</p><button class="btn ghost small" onclick="go('pathways')">View pathways →</button></div></div>
           <div class="card span-4 feature"><div class="featureicon">🧠</div><div><h3>Skill Gap Analysis</h3><p>Understand your strengths and skills to build next.</p><button class="btn ghost small" onclick="go('skills')">Analyse skills →</button></div></div>
-          <div class="card span-4 feature"><div class="featureicon">🗺️</div><div><h3>Smart Roadmap</h3><p>Turn your career goal into manageable milestones.</p><button class="btn ghost small" onclick="go('roadmap')">Build roadmap →</button></div></div>
         </div>
         <div class="sectionhead"><div><h2>Popular career universes</h2><p>Start exploring a field that sparks your curiosity.</p></div></div>
         <div class="grid" id="homeCareers"></div>
@@ -225,6 +259,34 @@
             <div class="actions">
               <button class="btn danger small" onclick="clearProgressOnly()">Reset Progress Only (Keep Saved Roles)</button>
               <button class="btn danger small" onclick="fullStartOver()">Complete Account Start Over (Clear Everything)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI CAREER MENTOR CHATROOM -->
+      <section class="page" id="aichat">
+        <div class="eyebrow">INTELLIGENT ADVISOR</div>
+        <h1>AI Career <span class="gradient">Mentor.</span></h1>
+        <p class="sub">Ask anything about your future career choices, skill building, field transitions, salary expectations, or industry trends.</p>
+
+        <div class="card" style="margin-top:22px">
+          <div class="choices" style="margin-bottom:15px">
+            <span class="muted" style="align-self:center">Suggested queries:</span>
+            <button class="choice" onclick="sendPrompt('Which tech careers are growing fastest right now?')">🚀 High Growth Tech Roles</button>
+            <button class="choice" onclick="sendPrompt('How do I switch from Non-Tech into UI/UX Design?')">🎨 Switch into Design</button>
+            <button class="choice" onclick="sendPrompt('What soft skills matter most for Product Managers?')">💼 Product Manager Skills</button>
+          </div>
+
+          <div class="chat-box">
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg ai">
+                👋 Hello! I am your <b>CareerVerse AI Mentor</b>. Ask me anything about choosing a major, exploring high-paying professions, breaking into tech, or mapping out your skill goals!
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input id="chatInput" placeholder="Type your career question here..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+              <button class="btn small" onclick="sendChatMessage()">Send ✦</button>
             </div>
           </div>
         </div>
@@ -385,6 +447,18 @@
     let careers = [...defaultCareers];
     const $ = id => document.getElementById(id);
 
+    /* EYE ICON PASSWORD TOGGLE FUNCTION */
+    function togglePassVisibility(inputId, btn) {
+      const input = $(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
     /* STATE & AUTH MANAGEMENT */
     let currentUser = localStorage.getItem('cvActiveUser') || null;
     let state = { saved:[], trials:[], explored:[], milestones:[], road:[], customCareers:[], profile:{ name:'Explorer', level:'High School' } };
@@ -479,7 +553,7 @@
     function logout() {
       currentUser = null;
       localStorage.removeItem('cvActiveUser');
-      $('authModal').style.display = 'grid';
+      $('authModal').style.display = 'flex';
       toast('Logged out successfully');
     }
 
@@ -488,7 +562,7 @@
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       $(page).classList.add('active');
       document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-      $('crumb').textContent = ({ home:'Overview', dashboard:'My Dashboard', trial:'Career Trial Room', simulator:'Career Simulator', pathways:'Future Career Pathways', skills:'Skill Gap Analysis', roadmap:'Smart Roadmap', saved:'Saved & Progress' })[page];
+      $('crumb').textContent = ({ home:'Overview', dashboard:'My Dashboard', aichat:'AI Mentor', trial:'Career Trial Room', simulator:'Career Simulator', pathways:'Future Career Pathways', skills:'Skill Gap Analysis', roadmap:'Smart Roadmap', saved:'Saved & Progress' })[page];
       
       if (page === 'saved') renderSaved();
       if (page === 'dashboard') renderDashboard();
@@ -532,7 +606,6 @@
     }
 
     function deleteCustomProfession(id) {
-      // Remove from custom list and active list
       state.customCareers = state.customCareers.filter(c => c.id !== id);
       careers = careers.filter(c => c.id !== id);
       state.saved = state.saved.filter(x => x !== id);
@@ -568,6 +641,51 @@
         persist();
         init();
         toast('Account completely reset!');
+      }
+    }
+
+    /* AI CHATBOT FEATURE */
+    function sendPrompt(txt) {
+      $('chatInput').value = txt;
+      sendChatMessage();
+    }
+
+    function sendChatMessage() {
+      const input = $('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = $('chatMessages');
+      
+      // Append user message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'chat-msg user';
+      userDiv.textContent = text;
+      container.appendChild(userDiv);
+
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      // Simulated Intelligent AI Response
+      setTimeout(() => {
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'chat-msg ai';
+        aiDiv.innerHTML = getAiResponse(text);
+        container.appendChild(aiDiv);
+        container.scrollTop = container.scrollHeight;
+      }, 700);
+    }
+
+    function getAiResponse(query) {
+      const q = query.toLowerCase();
+      if (q.includes('tech') || q.includes('growing') || q.includes('fastest')) {
+        return "🚀 <b>Fastest Growing Roles:</b> AI & Machine Learning Engineering, Cybersecurity, Data Analytics, and Cloud Architecture are in massive demand. To start, focus on mastering Python, SQL, and Git basics!";
+      } else if (q.includes('design') || q.includes('ui') || q.includes('ux')) {
+        return "🎨 <b>Transitioning into UI/UX:</b> Start by studying core Figma workflows, design typography, color theory, and user accessibility. Build 2 case studies solving real-world app navigation issues!";
+      } else if (q.includes('product manager') || q.includes('skills')) {
+        return "💼 <b>Key Product Manager Skills:</b> A great PM balances product prioritization, clear stakeholder communication, user empathy, and basic data literacy. Practice writing PRDs (Product Requirement Documents)!";
+      } else {
+        return `✨ Great choice exploring <i>"${query}"</i>! When evaluating any career direction, ask yourself: <br>1. <b>Skill Fit:</b> What are your core strengths?<br>2. <b>Market Outlook:</b> Is the industry expanding?<br>3. <b>Work Style:</b> Do you prefer team collaboration or deep individual focus?<br><br>Try building a custom role for this in the <b>Career Trial Room</b> to simulate hands-on tasks!`;
       }
     }
 
@@ -811,7 +929,7 @@
     /* INITIALIZATION CHECK */
     function init() {
       if (!currentUser) {
-        $('authModal').style.display = 'grid';
+        $('authModal').style.display = 'flex';
       } else {
         $('authModal').style.display = 'none';
         loadUserData();
