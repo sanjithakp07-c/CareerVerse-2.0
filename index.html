@@ -96,7 +96,7 @@
     .step{position:relative;padding:0 0 20px}
     .step:before{content:'';position:absolute;left:-28px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #203744}
     .step p{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0}
-    .trial-option{border:1px solid #353b5c;background:#11172a;color:#dce2f6;border-radius:12px;padding:12px;text-align:left;width:100%;margin:6px 0;font-size:12px}
+    .trial-option{border:1px solid #353b5c;background:#11172a;color:#dce2f6;border-radius:12px;padding:12px;text-align:left;width:100%;margin:6px 0;font-size:12px;transition:all 0.15s ease}
     .trial-option:hover{border-color:var(--cyan);background:#162a36}
     .notice{font-size:11px;color:#8f98b8;line-height:1.6;padding:12px;border-radius:12px;background:#12192a;border:1px solid var(--line);margin-top:14px}
     .empty{text-align:center;padding:35px 15px;color:var(--muted)}
@@ -443,13 +443,308 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    /* REALISTIC PROFESSION-SPECIFIC DATA MATRIX */
     const defaultCareers = [
-      { id: 'software', name: 'Software Developer', emoji: '💻', field: 'Technology', desc: 'Design, build and maintain digital products.', interests: ['Technology', 'Problem solving', 'Creating things'], skills: { Programming: 90, 'Problem solving': 85, Communication: 65, Creativity: 65, Research: 55 }, tasks: ['Break a feature request into smaller tasks', 'Debug a failing function', 'Explain your solution to your team'], routes: ['Computer Science degree', 'Self-learning + portfolio', 'Internship-first route'], steps: ['Learn one programming language and core fundamentals', 'Practice problem solving and version control', 'Build a responsive application and publish it', 'Apply for internships and contribute to projects'] },
-      { id: 'data', name: 'Data Scientist', emoji: '📊', field: 'Technology', desc: 'Turn data into insights, models and decisions.', interests: ['Technology', 'Problem solving', 'Research'], skills: { Programming: 75, 'Problem solving': 85, Communication: 65, Creativity: 55, Research: 90 }, tasks: ['Choose how to handle missing data', 'Explain an unexpected trend', 'Select a useful metric for a business question'], routes: ['Statistics / CS degree', 'Analytics-first route', 'Higher studies / specialization'], steps: ['Learn statistics, spreadsheets and Python', 'Practice SQL and data visualization', 'Complete an end-to-end analysis project', 'Explore machine learning and publish a portfolio'] },
-      { id: 'designer', name: 'UI/UX Designer', emoji: '🎨', field: 'Design', desc: 'Create useful, accessible and delightful experiences.', interests: ['Creativity', 'Technology', 'Helping people'], skills: { Programming: 45, 'Problem solving': 75, Communication: 80, Creativity: 95, Research: 80 }, tasks: ['Prioritize a confusing app screen', 'Choose a way to test a design idea', 'Respond to user feedback'], routes: ['Design degree', 'Portfolio-first route', 'Human-computer interaction studies'], steps: ['Learn design principles and accessibility', 'Practice user research and wireframing', 'Create prototypes and test with users', 'Publish case studies in a design portfolio'] },
-      { id: 'doctor', name: 'Doctor', emoji: '🩺', field: 'Healthcare', desc: 'Diagnose, treat and support patient wellbeing.', interests: ['Helping people', 'Research', 'Problem solving'], skills: { Programming: 20, 'Problem solving': 90, Communication: 90, Creativity: 50, Research: 75 }, tasks: ['Gather relevant patient information', 'Prioritize a safe next step', 'Communicate clearly and empathetically'], routes: ['Medical degree + licensing', 'Specialization after medical training', 'Research / public health route'], steps: ['Understand required entrance and eligibility route', 'Complete accredited medical education', 'Undertake supervised clinical training', 'Meet licensing and specialization requirements'] },
-      { id: 'business', name: 'Product Manager', emoji: '🚀', field: 'Business', desc: 'Connect user needs, business goals and product teams.', interests: ['Creativity', 'Helping people', 'Problem solving'], skills: { Programming: 50, 'Problem solving': 85, Communication: 95, Creativity: 85, Research: 75 }, tasks: ['Prioritize competing feature requests', 'Define success for a new feature', 'Align a team around a product decision'], routes: ['Business / technology degree', 'Technical role → product transition', 'Internship + product portfolio'], steps: ['Study users, markets and product fundamentals', 'Practice prioritization and clear communication', 'Build a product case study', 'Seek product, business or analyst internships'] },
-      { id: 'cyber', name: 'Cybersecurity Analyst', emoji: '🛡️', field: 'Technology', desc: 'Protect systems, investigate threats and reduce risk.', interests: ['Technology', 'Problem solving', 'Research'], skills: { Programming: 75, 'Problem solving': 95, Communication: 60, Creativity: 60, Research: 85 }, tasks: ['Triage a suspicious login alert', 'Choose how to contain a security incident', 'Write a clear incident summary'], routes: ['Computer Science / IT degree', 'Certifications + lab portfolio', 'Networking / systems route'], steps: ['Learn networking, operating systems and security basics', 'Practice in legal cybersecurity labs', 'Study defensive monitoring and incident response', 'Build documented projects and pursue entry-level roles'] }
+      { 
+        id: 'software', 
+        name: 'Software Developer', 
+        emoji: '💻', 
+        field: 'Technology', 
+        desc: 'Design, build and maintain digital products.', 
+        interests: ['Technology', 'Problem solving', 'Creating things'], 
+        skills: { Programming: 90, 'Problem solving': 85, Communication: 65, Creativity: 65, Research: 60 }, 
+        scenarios: [
+          {
+            title: 'Critical Production Bug',
+            desc: 'A critical payment gateway API fails right after a high-profile release.',
+            options: [
+              { text: 'A. Rollback to the previous stable build, inspect server logs, and write a test fix.', correct: true },
+              { text: 'B. Push quick hotfix code directly to production without running automated tests.', correct: false },
+              { text: 'C. Blame the third-party API provider and wait for them to respond.', correct: false }
+            ]
+          },
+          {
+            title: 'Refine Legacy Code',
+            desc: 'A core database query takes 12 seconds to run, slowing down the entire mobile app.',
+            options: [
+              { text: 'A. Rewrite the database schema, add proper indexing, and profile execution time.', correct: true },
+              { text: 'B. Increase server hardware size to mask the slow database performance.', correct: false },
+              { text: 'C. Delete old user records to reduce total data volume.', correct: false }
+            ]
+          },
+          {
+            title: 'Architecture Trade-off',
+            desc: 'Stakeholders want real-time notifications built into the platform before tomorrow.',
+            options: [
+              { text: 'A. Implement WebSockets with a fallback polling system and communicate technical constraints.', correct: true },
+              { text: 'B. Promise immediate delivery and cut corners on security authentication.', correct: false },
+              { text: 'C. Refuse to work on the feature until next quarter.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['Bachelor degree in Computer Science / Software Engineering', 'Master core Data Structures, Algorithms, and System Design', 'Complete technical internships and contribute to open-source software'],
+          'Self-learning route': ['Master HTML/CSS/JavaScript and Python/Node.js fundamentals', 'Build 3 complex full-stack web applications with authentication & databases', 'Publish project repositories on GitHub and complete technical interview prep'],
+          'Higher studies': ['Pursue M.S. in Computer Science or Software Engineering', 'Specialize in Distributed Systems, Cloud Architecture, or Cybersecurity', 'Publish research papers or join industry-R&D labs'],
+          'Career switch': ['Audit coding bootcamps or self-paced courses in Web Development', 'Leverage domain expertise from past industry to build specialized software', 'Transition via QA Engineering or Junior Developer positions']
+        },
+        steps: [
+          'Master JavaScript/Python fundamentals & Version Control (Git)',
+          'Build and deploy a full-stack web application with REST APIs & Database',
+          'Optimize database queries & practice Data Structures & Algorithms',
+          'Apply for Junior Software Engineer internships & prepare for technical interviews'
+        ]
+      },
+      { 
+        id: 'data', 
+        name: 'Data Scientist', 
+        emoji: '📊', 
+        field: 'Technology', 
+        desc: 'Turn data into insights, models and decisions.', 
+        interests: ['Technology', 'Problem solving', 'Research'], 
+        skills: { Programming: 75, 'Problem solving': 85, Communication: 70, Creativity: 60, Research: 95 }, 
+        scenarios: [
+          {
+            title: 'Noisy Dataset',
+            desc: 'Your predictive customer churn dataset has over 40% missing values.',
+            options: [
+              { text: 'A. Analyze missing data mechanisms (MCAR/MAR), perform imputation, or test model robustness.', correct: true },
+              { text: 'B. Delete all rows with missing values instantly without checking bias.', correct: false },
+              { text: 'C. Fill every blank field with zero to keep dataset size intact.', correct: false }
+            ]
+          },
+          {
+            title: 'Model Overfitting',
+            desc: 'Your machine learning model scores 99% accuracy on training data but 55% on real test data.',
+            options: [
+              { text: 'A. Apply cross-validation, feature selection, and regularization techniques.', correct: true },
+              { text: 'B. Ship the 99% model to production because it looks great to executives.', correct: false },
+              { text: 'C. Remove test data evaluation and only report training scores.', correct: false }
+            ]
+          },
+          {
+            title: 'Stakeholder Misunderstanding',
+            desc: 'Executives misunderstand a correlation in your analysis as absolute causation.',
+            options: [
+              { text: 'A. Present visual evidence explaining confounding variables and design an A/B test.', correct: true },
+              { text: 'B. Agree with executive assumptions to avoid challenging leadership.', correct: false },
+              { text: 'C. Send raw statistical equations without explaining business impact.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['B.S. in Data Science, Statistics, Mathematics, or Computer Science', 'Learn Python/R, SQL, Pandas, Scikit-learn, and Tableau', 'Complete data science research projects or industry internships'],
+          'Self-learning route': ['Study linear algebra, probability, statistics, and SQL fundamentals', 'Complete Kaggle competitions and build predictive ML models', 'Publish interactive data visualization dashboards'],
+          'Higher studies': ['M.S. or Ph.D. in Data Science, Machine Learning, or Applied Statistics', 'Focus on Deep Learning, Natural Language Processing, or AI Research', 'Publish peer-reviewed papers and collaborate with research institutions'],
+          'Career switch': ['Transition from Business/Data Analyst roles by upgrading Python & ML skills', 'Apply analytical domain knowledge from finance/marketing to data problems', 'Build specialized domain data portfolios']
+        },
+        steps: [
+          'Master Python (Pandas/NumPy), SQL, and core Probability & Statistics',
+          'Clean raw datasets, perform EDA, and build exploratory visual dashboards',
+          'Train supervised machine learning models and evaluate performance metrics',
+          'Build an end-to-end Machine Learning web application and deploy it'
+        ]
+      },
+      { 
+        id: 'designer', 
+        name: 'UI/UX Designer', 
+        emoji: '🎨', 
+        field: 'Design', 
+        desc: 'Create useful, accessible and delightful experiences.', 
+        interests: ['Creativity', 'Technology', 'Helping people'], 
+        skills: { Programming: 40, 'Problem solving': 80, Communication: 85, Creativity: 95, Research: 85 }, 
+        scenarios: [
+          {
+            title: 'Confusing Checkout Flow',
+            desc: 'Analytics show 65% of mobile users abandon their shopping cart at the payment page.',
+            options: [
+              { text: 'A. Conduct usability tests, map friction points, and simplify form fields.', correct: true },
+              { text: 'B. Change the checkout button color to bright red without researching user behavior.', correct: false },
+              { text: 'C. Add pop-up promotional banners to distract user hesitation.', correct: false }
+            ]
+          },
+          {
+            title: 'Design System Conflict',
+            desc: 'Developers state your new animated UI component takes too much battery and render time.',
+            options: [
+              { text: 'A. Collaborate with engineers to optimize lightweight CSS/SVG animations without breaking UX.', correct: true },
+              { text: 'B. Insist developers implement heavy animations regardless of performance.', correct: false },
+              { text: 'C. Scrap the entire screen design and start from scratch.', correct: false }
+            ]
+          },
+          {
+            title: 'Accessibility Issue',
+            desc: 'Visually impaired users report that low-contrast text on your app is unreadable.',
+            options: [
+              { text: 'A. Audit color contrast against WCAG guidelines and adjust design system variables.', correct: true },
+              { text: 'B. Tell users to increase their screen brightness manually.', correct: false },
+              { text: 'C. Remove low-contrast text altogether without replacing essential information.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['Bachelor degree in Interaction Design, Human-Computer Interaction (HCI), or Visual Arts', 'Master Figma, wireframing, interactive prototyping, and design systems', 'Intern at design agencies or product tech companies'],
+          'Self-learning route': ['Learn UX research principles, UI layout grid systems, and typography', 'Redesign existing real-world apps and write thorough UX case studies', 'Build a portfolio website highlighting user problem-solving processes'],
+          'Higher studies': ['Master of Design (M.Des) or M.S. in HCI', 'Specialize in Spatial Design, AR/VR UX, or Accessibility Engineering', 'Lead design research initiatives'],
+          'Career switch': ['Transition from Graphic Design, Front-End Development, or Psychology', 'Leverage visual art or human psychology knowledge for product user flows', 'Complete intensive UX design case study bootcamps']
+        },
+        steps: [
+          'Master Figma wireframing, component design systems, and auto-layout',
+          'Conduct user research interviews and map user journey flows',
+          'Design interactive prototypes and test them with real users',
+          'Publish 2-3 detailed UX case studies in a personal portfolio website'
+        ]
+      },
+      { 
+        id: 'doctor', 
+        name: 'Doctor', 
+        emoji: '🩺', 
+        field: 'Healthcare', 
+        desc: 'Diagnose, treat and support patient wellbeing.', 
+        interests: ['Helping people', 'Research', 'Problem solving'], 
+        skills: { Programming: 15, 'Problem solving': 90, Communication: 95, Creativity: 50, Research: 85 }, 
+        scenarios: [
+          {
+            title: 'Unclear Symptoms',
+            desc: 'A patient presents with non-specific fatigue, joint pain, and fluctuating fever.',
+            options: [
+              { text: 'A. Take detailed medical history, order targeted lab tests, and formulate differential diagnosis.', correct: true },
+              { text: 'B. Prescribe strong antibiotics immediately without running blood diagnostic tests.', correct: false },
+              { text: 'C. Dismiss the patient symptoms as minor stress without further investigation.', correct: false }
+            ]
+          },
+          {
+            title: 'Emergency Triage',
+            desc: 'Multiple emergency room patients arrive simultaneously following an accident.',
+            options: [
+              { text: 'A. Perform rapid triage assessing airway, breathing, and circulation to prioritize critical care.', correct: true },
+              { text: 'B. Treat patients strictly based on who arrived first at the reception counter.', correct: false },
+              { text: 'C. Wait for full paperwork clearance before attending to trauma patients.', correct: false }
+            ]
+          },
+          {
+            title: 'Patient Communication',
+            desc: 'Anxious family members demand immediate complex surgical procedures for a stable condition.',
+            options: [
+              { text: 'A. Calmly explain the diagnosis, treatment risks, and benefits of non-invasive monitoring.', correct: true },
+              { text: 'B. Perform unnecessary surgery to satisfy family demands.', correct: false },
+              { text: 'C. Refuse to discuss the case details with the patient family.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['Complete pre-medical science coursework and pass entrance examinations (e.g. NEET/MCAT)', 'Earn MBBS/MD medical degree (5-6 years including clinical rotations)', 'Complete mandatory residency training and obtain medical licensing board certification'],
+          'Self-learning route': ['N/A - Medical practice strictly requires accredited medical university education and legal state licensing.'],
+          'Higher studies': ['Pursue MD/MS Specialization or Super-Specialty Fellowships (e.g. Cardiology, Neurosurgery)', 'Participate in clinical research trials and academic medicine', 'Attain consultant status'],
+          'Career switch': ['Transition into Healthcare Administration, Public Health (MPH), or Health Tech Consulting from related clinical/science backgrounds']
+        },
+        steps: [
+          'Pass required medical entrance examination with high academic standing',
+          'Complete accredited undergraduate medical education (MBBS/MD)',
+          'Finish mandatory clinical internship & hospital residency rotations',
+          'Obtain state medical board licensing and pursue specialized fellowship training'
+        ]
+      },
+      { 
+        id: 'business', 
+        name: 'Product Manager', 
+        emoji: '🚀', 
+        field: 'Business', 
+        desc: 'Connect user needs, business goals and product teams.', 
+        interests: ['Creativity', 'Helping people', 'Problem solving'], 
+        skills: { Programming: 50, 'Problem solving': 90, Communication: 95, Creativity: 80, Research: 80 }, 
+        scenarios: [
+          {
+            title: 'Feature Scope Creep',
+            desc: 'Engineers report that sales representatives promised 5 unapproved features to a major client.',
+            options: [
+              { text: 'A. Evaluate business value vs. engineering effort, negotiate roadmap priorities, and align stakeholders.', correct: true },
+              { text: 'B. Force developers to work overtime to build all 5 unapproved features.', correct: false },
+              { text: 'C. Cancel the customer contract without consulting executive leadership.', correct: false }
+            ]
+          },
+          {
+            title: 'Conflicting Feedback',
+            desc: 'Power users demand advanced settings, while beginner users want a simplified interface.',
+            options: [
+              { text: 'A. Analyze user analytics data, segment cohorts, and design progressive disclosure UI.', correct: true },
+              { text: 'B. Remove all advanced settings to satisfy beginner users only.', correct: false },
+              { text: 'C. Build two separate apps for every minor user feature request.', correct: false }
+            ]
+          },
+          {
+            title: 'Product Metric Drop',
+            desc: 'Daily active user retention drops by 15% following a new onboarding update.',
+            options: [
+              { text: 'A. Run funnel analytics, conduct user interviews, and A/B test onboarding variations.', correct: true },
+              { text: 'B. Ignore the retention drop and focus solely on acquiring new signups.', correct: false },
+              { text: 'C. Blame the marketing team for attracting low-quality traffic.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['Bachelor in Business, Computer Science, or Engineering', 'Gain experience as APM (Associate Product Manager) or Business Analyst', 'Earn an MBA or Product Management Certification'],
+          'Self-learning route': ['Study product frameworks (RICE prioritization, Agile/Scrum, User Funnels)', 'Write comprehensive Product Requirement Documents (PRDs) for mock products', 'Build side projects demonstrating market research and product launching'],
+          'Higher studies': ['MBA (Master of Business Administration) specializing in Product Strategy or Tech Management', 'Executive Leadership programs in Technology Innovation'],
+          'Career switch': ['Transition from Software Engineering, UX Design, or Data Analytics into Product Management', 'Take ownership of feature lifecycles within current company']
+        },
+        steps: [
+          'Master product frameworks (Agile, User Personas, PRDs, RICE scoring)',
+          'Learn product analytics tools (Mixpanel, Google Analytics, Amplitude)',
+          'Write a detailed PRD and manage a side product launch end-to-end',
+          'Apply for Associate Product Manager (APM) roles or internal product transitions'
+        ]
+      },
+      { 
+        id: 'cyber', 
+        name: 'Cybersecurity Analyst', 
+        emoji: '🛡️', 
+        field: 'Technology', 
+        desc: 'Protect systems, investigate threats and reduce risk.', 
+        interests: ['Technology', 'Problem solving', 'Research'], 
+        skills: { Programming: 75, 'Problem solving': 95, Communication: 65, Creativity: 60, Research: 90 }, 
+        scenarios: [
+          {
+            title: 'Ransomware Outbreak',
+            desc: 'An employee opened a malicious email attachment, and workstations are encrypting files.',
+            options: [
+              { text: 'A. Isolate infected subnet nodes from the network, initiate incident response plan, and restore backups.', correct: true },
+              { text: 'B. Pay the ransomware extortion immediately without securing system vulnerabilities.', correct: false },
+              { text: 'C. Restart infected computers repeatedly hoping the virus stops.', correct: false }
+            ]
+          },
+          {
+            title: 'Suspicious Port Traffic',
+            desc: 'SIEM logs reveal unusual outbound data transfers over port 443 at 3 AM.',
+            options: [
+              { text: 'A. Trace process IDs, inspect destination IPs, capture packets, and block suspicious exfiltration endpoints.', correct: true },
+              { text: 'B. Turn off SIEM alerts to prevent night-shift notifications.', correct: false },
+              { text: 'C. Wipe the database server instantly without forensic investigation.', correct: false }
+            ]
+          },
+          {
+            title: 'Zero-Day Vulnerability',
+            desc: 'A public security disclosure reveals a critical unpatched vulnerability in your web server software.',
+            options: [
+              { text: 'A. Apply temporary WAF mitigation rules, restrict endpoint access, and patch upon vendor release.', correct: true },
+              { text: 'B. Ignore the disclosure until an actual hacker attacks your system.', correct: false },
+              { text: 'C. Take down all company web services permanently.', correct: false }
+            ]
+          }
+        ],
+        pathways: {
+          'Degree route': ['B.S. in Cybersecurity, Computer Science, or Information Technology', 'Obtain industry certifications (CompTIA Security+, CEH, CISSP, OSCP)', 'Work in Security Operations Center (SOC) as Tier 1 Analyst'],
+          'Self-learning route': ['Learn Networking (TCP/IP, Firewalls, VPNs), Linux OS, and Python scripting', 'Practice ethical hacking on platforms like TryHackMe & Hack The Box', 'Document security lab walkthroughs and vulnerability reports'],
+          'Higher studies': ['M.S. in Cybersecurity Engineering or Information Assurance', 'Specialize in Digital Forensics, Cryptography, or Red Teaming'],
+          'Career switch': ['Transition from Systems Administration or Network Engineering into SOC Security', 'Earn entry-level security certifications to validate skills']
+        },
+        steps: [
+          'Master Networking fundamentals (TCP/IP), Linux command line, & Python',
+          'Earn foundational certifications (CompTIA Network+ & Security+)',
+          'Practice hands-on penetration testing and log analysis on TryHackMe/HTB',
+          'Apply for SOC Analyst Tier 1 or Junior Security Auditor roles'
+        ]
+      }
     ];
 
     let careers = [...defaultCareers];
@@ -665,7 +960,6 @@
 
       const container = $('chatMessages');
       
-      // Append User message
       const userDiv = document.createElement('div');
       userDiv.className = 'chat-msg user';
       userDiv.textContent = text;
@@ -674,7 +968,6 @@
       input.value = '';
       container.scrollTop = container.scrollHeight;
 
-      // Show Typing Indicator
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'chat-msg ai';
       loadingDiv.id = 'aiTyping';
@@ -682,7 +975,6 @@
       container.appendChild(loadingDiv);
       container.scrollTop = container.scrollHeight;
 
-      // Dynamic AI Response Logic
       setTimeout(() => {
         const typingElem = $('aiTyping');
         if (typingElem) typingElem.remove();
@@ -692,83 +984,69 @@
         aiDiv.innerHTML = generateComprehensiveAIResponse(text);
         container.appendChild(aiDiv);
         container.scrollTop = container.scrollHeight;
-      }, 700 + Math.random() * 400);
+      }, 600 + Math.random() * 300);
     }
 
     function generateComprehensiveAIResponse(query) {
       const q = query.toLowerCase();
       const userName = state.profile.name || 'Explorer';
 
-      // 1. Tech & Software Engineering
       if (q.includes('tech') || q.includes('software') || q.includes('developer') || q.includes('code') || q.includes('coding') || q.includes('programming')) {
         return `🤖 <b>Tech Pathway Guidance for ${userName}:</b><br><br>
-        The technology landscape is moving towards <b>full-stack specialization, AI integration, and systems design</b>.<br><br>
-        <b>Recommended Strategy:</b>
+        The technology sector highly values practical problem-solving and software architecture knowledge.<br><br>
+        <b>Recommended Action Strategy:</b>
         <ul>
-          <li><b>Core Stack:</b> Learn JavaScript/TypeScript (React/Node.js) or Python (FastAPI/Django).</li>
-          <li><b>Key Differentiator:</b> Build real-world projects showing database management (PostgreSQL/MongoDB) and Git version control.</li>
-          <li><b>Next Step:</b> Head over to the <b>Skill Gap Analysis</b> page to benchmark your technical confidence!</li>
+          <li><b>Core Language:</b> Focus deeply on modern JavaScript/TypeScript or Python.</li>
+          <li><b>Portfolio:</b> Build 2-3 full-stack projects featuring REST APIs, authentication, and database design.</li>
+          <li><b>Interview Prep:</b> Practice Data Structures & Algorithms on LeetCode / HackerRank.</li>
         </ul>`;
       }
 
-      // 2. Data Science & AI
       if (q.includes('data') || q.includes('ai') || q.includes('machine learning') || q.includes('python') || q.includes('analytics')) {
         return `📊 <b>Data Science & AI Strategy:</b><br><br>
-        To excel in Data Science or Artificial Intelligence, focus on translating raw information into business strategies.<br><br>
-        <b>Key Areas to Master:</b>
-        1. <b>Math & Stats:</b> Linear Algebra, Probability, and Hypothesis Testing.
-        2. <b>Tooling:</b> Python (Pandas, NumPy, Scikit-learn) & SQL queries.
-        3. <b>Portfolio Idea:</b> Build an end-to-end data pipeline analyzing a real dataset from Kaggle.`;
+        Data roles bridge mathematics, programming, and business insights.<br><br>
+        <b>Key Skills Needed:</b>
+        1. <b>Math & Stats:</b> Linear Algebra, Probability & Hypothesis testing.<br>
+        2. <b>Tech Stack:</b> Python (Pandas, NumPy, Scikit-learn) & SQL.<br>
+        3. <b>Project Idea:</b> Perform Exploratory Data Analysis (EDA) on real-world datasets and deploy an ML prediction model.`;
       }
 
-      // 3. UI/UX Design & Creative Fields
-      if (q.includes('design') || q.includes('ui') || q.includes('ux') || q.includes('creative') || q.includes('artist') || q.includes('figma')) {
-        return `🎨 <b>Creative & UI/UX Career Strategy:</b><br><br>
-        Design isn't just about visuals; it's about solving user problems efficiently.<br><br>
-        <b>Action Plan:</b>
+      if (q.includes('design') || q.includes('ui') || q.includes('ux') || q.includes('creative') || q.includes('figma')) {
+        return `🎨 <b>UI/UX Design Career Strategy:</b><br><br>
+        Great UX design focuses on solving real human friction points.<br><br>
+        <b>Step-by-Step Plan:</b>
         <ul>
-          <li>Master <b>Figma</b> for interactive prototyping.</li>
-          <li>Learn User Research methods (interviews, usability testing, and wireframing).</li>
-          <li>Create 2 thorough case studies explaining <i>why</i> you made specific design choices.</li>
+          <li>Master <b>Figma</b> auto-layouts and component libraries.</li>
+          <li>Conduct real user research, wireframing, and interactive prototyping.</li>
+          <li>Publish 2 detailed case studies explaining your decision-making process.</li>
         </ul>`;
       }
 
-      // 4. Switching Careers / Non-Tech Entry
-      if (q.includes('switch') || q.includes('transition') || q.includes('change career') || q.includes('non tech')) {
-        return `🔄 <b>Career Transition Advice:</b><br><br>
-        Switching fields is all about leveraging your <b>transferable skills</b>!<br><br>
-        1. <b>Identify Overlap:</b> Communication, management, and problem-solving translate to almost any industry (e.g. Product Management or Operations).<br>
-        2. <b>Bridge the Gap:</b> Take targeted online courses and build 1–2 practical projects.<br>
-        3. <b>Networking:</b> Connect with professionals on LinkedIn who made the same switch!`;
+      if (q.includes('switch') || q.includes('transition') || q.includes('change career')) {
+        return `🔄 <b>Career Transition Guidance:</b><br><br>
+        1. <b>Leverage Transferable Skills:</b> Communication, project management, and analytical skills carry over into tech/business roles.<br>
+        2. <b>Bridge Skill Gaps:</b> Complete specialized certifications or build tangible side projects.<br>
+        3. <b>Target Entry Roles:</b> Look for Junior, QA, or Analyst positions as stepping stones!`;
       }
 
-      // 5. High Education / Masters Degree / College
-      if (q.includes('master') || q.includes('degree') || q.includes('college') || q.includes('university') || q.includes('study')) {
-        return `🎓 <b>Higher Education Evaluation:</b><br><br>
-        When considering a Master's degree or higher studies:
-        <ul>
-          <li><b>Choose Higher Studies if:</b> You want specialized research, visa/relocation pathways, or entry into regulated fields (Medicine, Law, Deep AI).</li>
-          <li><b>Choose Work/Bootcamps if:</b> You want immediate practical experience in fast-moving industries like Web Development or Digital Marketing.</li>
-        </ul>`;
+      if (q.includes('master') || q.includes('degree') || q.includes('college') || q.includes('university')) {
+        return `🎓 <b>Higher Education Advice:</b><br><br>
+        Pursuing a Master's degree is ideal if you seek research/R&D positions, visa relocation, or entry into regulated fields (Medicine, Law, Deep Tech). For fast-moving tech or creative design roles, a strong project portfolio often yields immediate career returns.`;
       }
 
-      // 6. Salaries, Negotiation & Job Market
-      if (q.includes('salary') || q.includes('pay') || q.includes('money') || q.includes('negotiate') || q.includes('market')) {
-        return `💼 <b>Market Insights & Compensation:</b><br><br>
-        Compensation varies based on role impact, location, and specialized skill level.<br><br>
-        <b>Advice:</b> Always benchmark your target role using industry databases (like Glassdoor or Levels.fyi). Focus on building high-leverage skills that directly increase revenue or save time for organizations.`;
+      if (q.includes('salary') || q.includes('pay') || q.includes('money') || q.includes('negotiate')) {
+        return `💼 <b>Compensation & Negotiation Tips:</b><br><br>
+        Always research market standards using platforms like Glassdoor or Levels.fyi for your target region. Focus negotiations on your demonstrated impact, specialized skills, and project achievements!`;
       }
 
-      // 7. General / Fallback AI Query Processor (Handles any unknown question intelligent & structured)
-      return `✨ <b>AI Analysis for:</b> <i>"${query}"</i><br><br>
-      Here is how you can approach this in your career journey, <b>${userName}</b>:<br><br>
-      1. <b>Define the Goal:</b> Clarify what specific outcome or position you want to achieve within 6-12 months.<br>
-      2. <b>Assess the Requirements:</b> Research the core technical and soft skills top candidates possess in this area.<br>
-      3. <b>Take Action:</b> Break your preparation down into weekly learning milestones.<br><br>
-      💡 <i>Tip: You can use the <b>Career Trial Room</b> to add this exact role as a custom profession and test out a simulation!</i>`;
+      return `✨ <b>AI Insights for:</b> <i>"${query}"</i><br><br>
+      Here is a recommended approach for your career exploration, <b>${userName}</b>:<br><br>
+      1. <b>Identify Goals:</b> Pick a specific industry or role focus for the next 6 months.<br>
+      2. <b>Skill Building:</b> Benchmark your skills in the <b>Skill Analysis</b> tab.<br>
+      3. <b>Practical Trial:</b> Add this role in the <b>Career Trial Room</b> to experience realistic work challenges!`;
     }
 
-    /* INFINITE PROFESSION ADDITION & HYDRATION */
+    /* INFINITE PROFESSION ADDITION & DYNAMIC TEMPLATES */
     function slugifyId(text) {
       return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.random().toString(36).slice(2, 6);
     }
@@ -793,21 +1071,46 @@
           Creativity: field === 'Design' || field === 'Media' ? 90 : 70,
           Research: 80
         },
-        tasks: [
-          `Prioritize top goals for a ${cleanName} project`,
-          `Resolve an unexpected roadblock as a ${cleanName}`,
-          `Share clear recommendations with stakeholders`
+        scenarios: [
+          {
+            title: `Core ${cleanName} Challenge`,
+            desc: `An unexpected technical or operational roadblock occurs during a ${cleanName} project.`,
+            options: [
+              { text: `A. Analyze core root causes, consult standard protocols, and execute a structured solution.`, correct: true },
+              { text: `B. Make random unverified changes without testing outcomes.`, correct: false },
+              { text: `C. Ignore the roadblock and hope it resolves itself.`, correct: false }
+            ]
+          },
+          {
+            title: `Stakeholder Alignment`,
+            desc: `Key clients or team members hold conflicting priorities for the upcoming milestone.`,
+            options: [
+              { text: `A. Gather data insights, present trade-offs clearly, and reach aligned consensus.`, correct: true },
+              { text: `B. Force your preference without explaining technical constraints.`, correct: false },
+              { text: `C. Cancel the project milestone altogether.`, correct: false }
+            ]
+          },
+          {
+            title: `Quality Assurance Review`,
+            desc: `A final review reveals minor compliance or performance gaps before launch.`,
+            options: [
+              { text: `A. Refine component quality, document changes, and re-verify standards.`, correct: true },
+              { text: `B. Approve the project immediately regardless of quality gaps.`, correct: false },
+              { text: `C. Abandon the project artifacts entirely.`, correct: false }
+            ]
+          }
         ],
-        routes: [
-          `Relevant study / degree in ${field}`,
-          'Self-paced learning + hands-on portfolio',
-          'Project / internship-first route'
-        ],
+        pathways: {
+          'Degree route': [`Pursue a degree in ${field} or related discipline`, `Master foundational terminology and practical methodologies`, `Complete relevant industry internships`],
+          'Self-learning route': [`Follow structured self-paced coursework in ${cleanName} fundamentals`, `Build 2-3 demonstrable portfolio artifacts`, `Network with active professionals`],
+          'Higher studies': [`Enroll in specialized Master or Post-Graduate programs in ${field}`, `Conduct domain research`],
+          'Career switch': [`Map transferable skills from your previous domain`, `Complete a focused training program`, `Build a targeted portfolio`]
+        },
         steps: [
-          `Learn core concepts for ${cleanName}`,
-          `Complete practical projects and build foundational habits`,
-          `Create 1–2 portfolio artifacts as a ${cleanName}`,
-          `Seek internships or entry opportunities`
+          `Learn foundational concepts and tools for ${cleanName}`,
+          `Complete hands-on practical exercises and build portfolio projects`,
+          `Obtain industry certifications or documented case studies`,
+          `Apply for entry-level positions or internships in ${field}`
         ]
       };
     }
@@ -860,7 +1163,7 @@
       }
     }
 
-    /* RENDER CARDS & CAROUSELS */
+    /* RENDER CARDS & UI ELEMENTS */
     function saveCareer(id) {
       if (!state.saved.includes(id)) {
         state.saved.push(id);
@@ -895,13 +1198,8 @@
       $(id).innerHTML = careers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
     }
 
-    /* TRIALS, SIMULATOR, PATHWAYS, SKILLS & ROADMAP LOGIC */
+    /* TRIALS ROOM WITH PROFESSION-SPECIFIC QUESTIONS */
     let trialNow = null, taskIndex = 0, trialScore = 0;
-    const options = [
-      ['Split task into parts and inspect error', 'Change random code', 'Ignore issue'],
-      ['Check evidence and reproduce issue', 'Assume newest change caused it', 'Delete feature'],
-      ['Explain impact clearly', 'Use technical jargon only', 'Avoid updating team']
-    ];
 
     function startTrial(id) {
       trialNow = careers.find(c => c.id === id);
@@ -916,15 +1214,30 @@
     function showTask() {
       let c = trialNow;
       if (!c) return;
-      let task = c.tasks[taskIndex % c.tasks.length];
-      let opts = options[taskIndex % 3];
+      
+      let scenario = c.scenarios ? c.scenarios[taskIndex % c.scenarios.length] : {
+        title: `Challenge ${taskIndex + 1}`,
+        desc: `Resolve a key task for ${c.name}`,
+        options: [
+          { text: 'A. Apply proper protocol and solve systematically.', correct: true },
+          { text: 'B. Make unverified changes randomly.', correct: false },
+          { text: 'C. Ignore the issue completely.', correct: false }
+        ]
+      };
+
       $('trialStage').style.display = 'block';
-      $('trialStage').innerHTML = `<div class="eyebrow">LIVE CAREER CHALLENGE · ${taskIndex + 1} OF 3</div><h2>${c.emoji} ${c.name}</h2><p class="sub">Scenario ${taskIndex + 1}: ${task}</p><h3 style="margin:18px 0 8px">What would you do?</h3>${opts.map((o, i) => `<button class="trial-option" onclick="answerTrial(${i})">${['A', 'B', 'C'][i]}. ${o}</button>`).join('')}`;
+      $('trialStage').innerHTML = `
+        <div class="eyebrow">LIVE CAREER CHALLENGE · ${taskIndex + 1} OF 3</div>
+        <h2>${c.emoji} ${c.name}</h2>
+        <p class="sub"><b>${scenario.title}:</b> ${scenario.desc}</p>
+        <h3 style="margin:18px 0 8px">What would you do?</h3>
+        ${scenario.options.map((o, i) => `<button class="trial-option" onclick="answerTrial(${o.correct})">${o.text}</button>`).join('')}
+      `;
       $('trialStage').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function answerTrial(i) {
-      trialScore += i === 0 ? 1 : 0;
+    function answerTrial(isCorrect) {
+      if (isCorrect) trialScore++;
       taskIndex++;
       if (taskIndex < 3) {
         showTask();
@@ -933,11 +1246,21 @@
         state.trials = state.trials.filter(x => x.id !== id);
         state.trials.push({ id, score: trialScore, date: new Date().toLocaleDateString() });
         persist();
-        $('trialStage').innerHTML = `<div class="eyebrow">CHALLENGE COMPLETE</div><h2>Experience unlocked! ✨</h2><div class="stat">${trialScore}/3</div><p class="sub">You completed ${trialNow.name} scenario.</p><div class="actions"><button class="btn" onclick="startTrial('${id}')">Try again</button><button class="btn secondary" onclick="go('pathways')">Explore pathways</button></div>`;
+        $('trialStage').innerHTML = `
+          <div class="eyebrow">CHALLENGE COMPLETE</div>
+          <h2>Experience unlocked! ✨</h2>
+          <div class="stat">${trialScore}/3</div>
+          <p class="sub">You completed the real-world scenario trial for <b>${trialNow.name}</b>.</p>
+          <div class="actions">
+            <button class="btn" onclick="startTrial('${id}')">Try again</button>
+            <button class="btn secondary" onclick="go('pathways')">Explore pathways</button>
+          </div>
+        `;
         toast('Trial completed! 🏆');
       }
     }
 
+    /* SIMULATOR LOGIC */
     const interests = ['Technology', 'Creativity', 'Helping people', 'Problem solving', 'Research', 'Creating things'];
     let chosen = [];
 
@@ -955,11 +1278,12 @@
     function simulate() {
       if (!chosen.length) { toast('Choose at least one interest'); return; }
       let ranked = careers.map(c => ({ c, score: Math.round(chosen.reduce((s, i) => s + (c.interests.includes(i) ? 1 : 0), 0) / chosen.length * 75 + 25) })).sort((a, b) => b.score - a.score).slice(0, 4);
-      $('simResults').innerHTML = `<h2>Possibilities for ${state.profile.name || 'you'} ✦</h2>${ranked.map((r, i) => `<div style="margin-top:17px"><b>${i + 1}. ${r.c.emoji} ${r.c.name}</b> (${r.score}% match)<div class="progress"><i style="width:${r.score}%"></i></div><p class="muted">${r.c.desc}</p><button class="btn ghost small" onclick="saveCareer('${r.c.id}')">Save</button> <button class="btn ghost small" onclick="startTrial('${r.c.id}')">Try</button></div>`).join('')};
+      $('simResults').innerHTML = `<h2>Possibilities for ${state.profile.name || 'you'} ✦</h2>${ranked.map((r, i) => `<div style="margin-top:17px"><b>${i + 1}. ${r.c.emoji} ${r.c.name}</b> (${r.score}% match)<div class="progress"><i style="width:${r.score}%"></i></div><p class="muted">${r.c.desc}</p><button class="btn ghost small" onclick="saveCareer('${r.c.id}')">Save</button> <button class="btn ghost small" onclick="startTrial('${r.c.id}')">Try</button></div>`).join('')}`;
       ranked.forEach(r => { if (!state.explored.includes(r.c.id)) state.explored.push(r.c.id); });
       persist();
     }
 
+    /* PATHWAYS LOGIC WITH PROFESSION-SPECIFIC ROUTES */
     let route = 'Degree route';
     function drawRoutes() {
       $('routeChoices').innerHTML = ['Degree route', 'Self-learning route', 'Higher studies', 'Career switch'].map(x => `<button class="choice ${route === x ? 'selected' : ''}" onclick="route='${x}';drawRoutes()">${x}</button>`).join('');
@@ -967,9 +1291,23 @@
 
     function buildPath() {
       let c = careers.find(x => x.id === $('pathCareer').value);
-      $('pathResult').innerHTML = `<div class="result"><h3>${c.emoji} ${c.name} · ${route}</h3><div class="timeline">${c.routes.map((x, i) => `<div class="step"><b>Stage ${i + 1}</b><p>${x}</p></div>`).join('')}</div></div>`;
+      let stepsList = (c.pathways && c.pathways[route]) ? c.pathways[route] : [
+        `Learn core concepts for ${c.name}`,
+        `Build practical projects in ${c.field}`,
+        `Seek internships and entry-level positions`
+      ];
+
+      $('pathResult').innerHTML = `
+        <div class="result">
+          <h3>${c.emoji} ${c.name} · ${route}</h3>
+          <div class="timeline">
+            ${stepsList.map((x, i) => `<div class="step"><b>Stage ${i + 1}</b><p>${x}</p></div>`).join('')}
+          </div>
+        </div>
+      `;
     }
 
+    /* SKILL ANALYSIS WITH DYNAMIC PROFILES */
     let skillNames = ['Programming', 'Problem solving', 'Communication', 'Creativity', 'Research'];
     function drawSkillInputs() {
       $('skillInputs').innerHTML = skillNames.map(s => `<div class="field"><label>${s}: <b id="val${s.replaceAll(' ', '')}">3</b>/5</label><input type="range" min="1" max="5" value="3" oninput="$('val${s.replaceAll(' ', '')}').textContent=this.value" id="in${s.replaceAll(' ', '')}" style="width:100%;accent-color:#9b7bff"></div>`).join('');
@@ -977,16 +1315,50 @@
 
     function analyseSkills() {
       let c = careers.find(x => x.id === $('skillCareer').value);
-      let gaps = skillNames.map(s => ({ s, have: +$('in' + s.replaceAll(' ', '')).value * 20, need: c.skills[s] || 70 }));
-      $('skillResult').innerHTML = `<div class="eyebrow">SKILL ANALYSIS</div><h2>${c.emoji} ${c.name}</h2>${gaps.map(g => `<div class="barrow"><span>${g.s}</span><div class="bar"><i style="width:${g.have}%"></i></div><b>${g.have}%</b></div>`).join('')}`;
+      let gaps = skillNames.map(s => {
+        let have = +$('in' + s.replaceAll(' ', '')).value * 20;
+        let need = (c.skills && c.skills[s]) ? c.skills[s] : 70;
+        return { s, have, need, diff: need - have };
+      });
+
+      $('skillResult').innerHTML = `
+        <div class="eyebrow">SKILL ANALYSIS FOR ${c.name.toUpperCase()}</div>
+        <h2>${c.emoji} ${c.name}</h2>
+        <p class="muted">Compare your confidence with typical industry benchmarks for a ${c.name}.</p>
+        ${gaps.map(g => `
+          <div class="barrow">
+            <span>${g.s}</span>
+            <div class="bar"><i style="width:${g.have}%"></i></div>
+            <b>${g.have}%</b>
+          </div>
+          <div class="muted" style="margin:-5px 0 10px 120px">Target: ${g.need}% · ${g.diff > 20 ? '🔥 Key focus area' : g.diff > 0 ? '📈 Good progress' : '✨ Strong strength'}</div>
+        `).join('')}
+      `;
     }
 
+    /* SMART ROADMAP WITH PROFESSION-SPECIFIC MILESTONES */
     function makeRoadmap() {
       let c = careers.find(x => x.id === $('roadCareer').value);
-      state.road = c.steps.map((s, i) => ({ id: c.id + '-' + i, text: s, done: false }));
+      let stepsList = c.steps || [
+        `Learn core tools for ${c.name}`,
+        `Build real-world projects`,
+        `Apply for roles`
+      ];
+
+      state.road = stepsList.map((s, i) => ({ id: c.id + '-' + i, text: s, done: false }));
       state.milestones = [...state.road];
       persist();
-      $('roadResult').innerHTML = `<div class="result"><h2>${c.emoji} Starter Roadmap</h2><div class="timeline">${state.road.map((s, i) => `<div class="step"><b>Milestone ${i + 1}</b><p>${s.text}</p></div>`).join('')}</div></div>`;
+
+      $('roadResult').innerHTML = `
+        <div class="result">
+          <h2>${c.emoji} Customized ${c.name} Starter Roadmap</h2>
+          <p class="muted">Pace: ${$('roadHours').value} per week.</p>
+          <div class="timeline">
+            ${state.road.map((s, i) => `<div class="step"><b>Milestone ${i + 1}</b><p>${s.text}</p></div>`).join('')}
+          </div>
+          <button class="btn small" onclick="go('saved')">Track in Saved & Progress →</button>
+        </div>
+      `;
     }
 
     function renderSaved() {
